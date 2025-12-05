@@ -253,9 +253,9 @@ def _tensor_conv2d(
 
     # TODO: Implement for Task 4.2.
     for b in prange(batch):
-        for oc in prange(out_channels):
-            for h in prange(height):
-                for w in prange(width):
+        for oc in range(out_channels):
+            for h in range(height):
+                for w in range(width):
                     acc = 0.0
                     out_idx = (
                         b * out_strides[0]
@@ -272,7 +272,7 @@ def _tensor_conv2d(
                                 else:
                                     ih = h + k_h
                                     iw = w + k_w
-                                if 0 <= ih < height and 0 <= iw < weight:
+                                if 0 <= ih < height and 0 <= iw < width:
                                     in_idx = b * s10 + ic * s11 + ih * s12 + iw * s13
                                     w_idx = oc * s20 + ic * s21 + k_h * s22 + k_w * s23
                                     acc += input[in_idx] * weight[w_idx]

@@ -235,7 +235,7 @@ def _tensor_conv2d(
         reverse (bool): anchor weight at top-left or bottom-right
 
     """
-    batch_, out_channels, _, _ = out_shape
+    batch_, out_channels,out_height, out_width = out_shape
     batch, in_channels, height, width = input_shape
     out_channels_, in_channels_, kh, kw = weight_shape
 
@@ -252,10 +252,10 @@ def _tensor_conv2d(
     s20, s21, s22, s23 = s2[0], s2[1], s2[2], s2[3]
 
     # TODO: Implement for Task 4.2.
-    for b in prange(batch):
+    for b in prange(batch_):
         for oc in range(out_channels):
-            for h in range(height):
-                for w in range(width):
+            for h in range(out_height):
+                for w in range(out_width):
                     acc = 0.0
                     out_idx = (
                         b * out_strides[0]

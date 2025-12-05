@@ -1,14 +1,11 @@
 from typing import Tuple, TypeVar, Any
 
-import numpy as np
 from numba import prange
 from numba import njit as _njit
 
 from .autodiff import Context
 from .tensor import Tensor
 from .tensor_data import (
-    MAX_DIMS,
-    Index,
     Shape,
     Strides,
     Storage,
@@ -22,6 +19,7 @@ Fn = TypeVar("Fn")
 
 
 def njit(fn: Fn, **kwargs: Any) -> Fn:
+    """Wrapper for numba.njit to enable inline compilation."""
     return _njit(inline="always", **kwargs)(fn)  # type: ignore
 
 
@@ -61,7 +59,7 @@ def _tensor_conv1d(
        `batch, out_channels, width`
 
     `reverse` decides if weight is anchored left (False) or right.
-    (See diagrams)    
+    (See diagrams)
     Implementation hints:
         - Use nested loops over batch, output channels, output width, input channels, and kernel width
         - Use prange for appropriate outer loops to enable parallelization
@@ -69,6 +67,7 @@ def _tensor_conv1d(
         - Handle reverse flag to determine kernel indexing direction
         - Apply bounds checking to avoid accessing invalid memory positions
         - Use provided strides to compute correct memory offsets
+
     Args:
     ----
         out (Storage): storage for `out` tensor.
@@ -97,7 +96,26 @@ def _tensor_conv1d(
     s2 = weight_strides
 
     # TODO: Implement for Task 4.1.
-    raise NotImplementedError("Need to implement for Task 4.1")
+    for b in prange(batch_):
+        for oc in prange(out_channels):
+            for ow in prange(out_width):
+                out_idx = (
+                    b * out_strides[0] + oc * out_strides[1] + ow * out_strides[2]
+                )  # position in storage
+                acc = 0.0  # accumulator for output
+                for ic in range(in_channels):
+                    for k in range(kw):
+                        # Decide kernel direction (reverse convolution)
+                        if reverse:
+                            in_pos = ow - k  # in_pos: position in channle
+                        else:
+                            in_pos = ow + k
+                        # Boundary check: padding means invalid input is skipped，0 ~ in_width
+                        if 0 <= in_pos < width:
+                            in_idx = b * s1[0] + ic * s1[1] + in_pos * s1[2]
+                            w_idx = oc * s2[0] + ic * s2[1] + k * s2[2]
+                            acc += input[in_idx] * weight[w_idx]
+                out[out_idx] = acc
 
 
 tensor_conv1d = njit(_tensor_conv1d, parallel=True)
@@ -133,6 +151,7 @@ class Conv1dFun(Function):
 
     @staticmethod
     def backward(ctx: Context, grad_output: Tensor) -> Tuple[Tensor, Tensor]:
+        """Compute gradients for Conv1d forward pass."""
         input, weight = ctx.saved_values
         batch, in_channels, w = input.shape
         out_channels, in_channels, kw = weight.shape
@@ -233,7 +252,31 @@ def _tensor_conv2d(
     s20, s21, s22, s23 = s2[0], s2[1], s2[2], s2[3]
 
     # TODO: Implement for Task 4.2.
-    raise NotImplementedError("Need to implement for Task 4.2")
+    for b in prange(batch):
+        for oc in prange(out_channels):
+            for h in prange(height):
+                for w in prange(width):
+                    acc = 0.0
+                    out_idx = (
+                        b * out_strides[0]
+                        + oc * out_strides[1]
+                        + h * out_strides[2]
+                        + w * out_strides[3]
+                    )  # pos in storage
+                    for ic in range(in_channels):
+                        for k_h in range(kh):
+                            for k_w in range(kw):
+                                if reverse:
+                                    ih = h - k_h
+                                    iw = w - k_w
+                                else:
+                                    ih = h + k_h
+                                    iw = w + k_w
+                                if 0 <= ih < height and 0 <= iw < weight:
+                                    in_idx = b * s10 + ic * s11 + ih * s12 + iw * s13
+                                    w_idx = oc * s20 + ic * s21 + k_h * s22 + k_w * s23
+                                    acc += input[in_idx] * weight[w_idx]
+                    out[out_idx] = acc
 
 
 tensor_conv2d = njit(_tensor_conv2d, parallel=True, fastmath=True)
@@ -267,6 +310,7 @@ class Conv2dFun(Function):
 
     @staticmethod
     def backward(ctx: Context, grad_output: Tensor) -> Tuple[Tensor, Tensor]:
+        """Compute gradients for Conv2d forward pass."""
         input, weight = ctx.saved_values
         batch, in_channels, h, w = input.shape
         out_channels, in_channels, kh, kw = weight.shape

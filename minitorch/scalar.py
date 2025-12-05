@@ -5,7 +5,6 @@ from typing import Any, Iterable, Optional, Sequence, Tuple, Type, Union
 
 import numpy as np
 
-from dataclasses import field
 from .autodiff import Context, Variable, backpropagate, central_difference
 from .scalar_functions import (
     EQ,
@@ -29,8 +28,7 @@ class ScalarHistory:
     """`ScalarHistory` stores the history of `Function` operations that was
     used to construct the current Variable.
 
-    Attributes
-    ----------
+    Attributes:
         last_fn : The last Function that was called.
         ctx : The context for that Function.
         inputs : The inputs that were given when `last_fn.forward` was called.
@@ -44,11 +42,11 @@ class ScalarHistory:
 
 # ## Task 1.2 and 1.4
 # Scalar Forward and Backward
+# Use what you defined in scalar_functions.py
 
 _var_count = 0
 
 
-@dataclass
 class Scalar:
     """A reimplementation of scalar values for autodifferentiation
     tracking. Scalar Variables behave as close as possible to standard
@@ -57,21 +55,31 @@ class Scalar:
     `ScalarFunction`.
     """
 
+    history: Optional[ScalarHistory]
+    derivative: Optional[float]
     data: float
-    history: Optional[ScalarHistory] = field(default_factory=ScalarHistory)
-    derivative: Optional[float] = None
-    name: str = field(default="")
-    unique_id: int = field(default=0)
+    unique_id: int
+    name: str
 
-    def __post_init__(self):
+    def __init__(
+        self,
+        v: float,
+        back: ScalarHistory = ScalarHistory(),
+        name: Optional[str] = None,
+    ):
         global _var_count
         _var_count += 1
-        object.__setattr__(self, "unique_id", _var_count)
-        object.__setattr__(self, "name", str(self.unique_id))
-        object.__setattr__(self, "data", float(self.data))
+        self.unique_id = _var_count
+        self.data = float(v)
+        self.history = back
+        self.derivative = None
+        if name is not None:
+            self.name = name
+        else:
+            self.name = str(self.unique_id)
 
     def __repr__(self) -> str:
-        return f"Scalar({self.data})"
+        return "Scalar(%f)" % self.data
 
     def __mul__(self, b: ScalarLike) -> Scalar:
         return Mul.apply(self, b)
@@ -82,14 +90,62 @@ class Scalar:
     def __rtruediv__(self, b: ScalarLike) -> Scalar:
         return Mul.apply(b, Inv.apply(self))
 
+    def __add__(self, b: ScalarLike) -> Scalar:
+        # TODO: Implement for Task 1.2.
+        return Add.apply(self, b)
+
     def __bool__(self) -> bool:
         return bool(self.data)
+
+    def __float__(self) -> float:
+        return float(self.data)
+
+    def __lt__(self, b: ScalarLike) -> Scalar:
+        # TODO: Implement for Task 1.2.
+        return LT.apply(self, b)
+
+    def __gt__(self, b: ScalarLike) -> Scalar:
+        # TODO: Implement for Task 1.2.
+        return LT.apply(b, self)
+
+    def __eq__(self, b: ScalarLike) -> Scalar:  # type: ignore[override]
+        # TODO: Implement for Task 1.2.
+        return EQ.apply(self, b)
+
+    def __sub__(self, b: ScalarLike) -> Scalar:
+        # TODO: Implement for Task 1.2.
+        b = Neg.apply(b)
+        return Add.apply(self, b)
+
+    def __neg__(self) -> Scalar:
+        # TODO: Implement for Task 1.2.
+        return Neg.apply(self)
 
     def __radd__(self, b: ScalarLike) -> Scalar:
         return self + b
 
     def __rmul__(self, b: ScalarLike) -> Scalar:
         return self * b
+
+    def log(self) -> Scalar:
+        """Return the natural logarithm of this scalar."""
+        # TODO: Implement for Task 1.2.
+        return Log.apply(self)
+
+    def exp(self) -> Scalar:
+        """Return the exponential of this scalar."""
+        # TODO: Implement for Task 1.2.
+        return Exp.apply(self)
+
+    def sigmoid(self) -> Scalar:
+        """Apply the sigmoid activation function to this scalar."""
+        # TODO: Implement for Task 1.2.
+        return Sigmoid.apply(self)
+
+    def relu(self) -> Scalar:
+        """Apply the ReLU activation function to this scalar."""
+        # TODO: Implement for Task 1.2.
+        return ReLU.apply(self)
 
     # Variable elements for backprop
 
@@ -98,41 +154,49 @@ class Scalar:
         Should only be called during autodifferentiation on leaf variables.
 
         Args:
-        ----
             x: value to be accumulated
 
         """
         assert self.is_leaf(), "Only leaf variables can have derivatives."
         if self.derivative is None:
-            self.__setattr__("derivative", 0.0)
-        self.__setattr__("derivative", self.derivative + x)
+            self.derivative = 0.0
+        self.derivative += x
 
     def is_leaf(self) -> bool:
         """True if this variable created by the user (no `last_fn`)"""
         return self.history is not None and self.history.last_fn is None
 
     def is_constant(self) -> bool:
+        """Return True if this scalar is a constant (not requiring gradients)."""
         return self.history is None
 
     @property
     def parents(self) -> Iterable[Variable]:
-        """Get the variables used to create this one."""
+        """Return the parent variables of this scalar in the computation graph."""
         assert self.history is not None
         return self.history.inputs
 
     def chain_rule(self, d_output: Any) -> Iterable[Tuple[Variable, Any]]:
+        """Apply the chain rule to propagate gradients to parent variables."""
         h = self.history
         assert h is not None
         assert h.last_fn is not None
         assert h.ctx is not None
-
-        raise NotImplementedError("Need to include this file from past assignment.")
+        # TODO: Implement for Task 1.3.
+        grads = h.last_fn._backward(h.ctx, d_output)
+        if not isinstance(grads, (list, tuple)):
+            grads = [grads]
+        result = []
+        for var, grad in zip(h.inputs, grads):
+            # use zip
+            if not var.is_constant():
+                result.append((var, grad))
+        return result
 
     def backward(self, d_output: Optional[float] = None) -> None:
         """Calls autodiff to fill in the derivatives for the history of this object.
 
         Args:
-        ----
             d_output (number, opt): starting derivative to backpropagate through the model
                                    (typically left out, and assumed to be 1.0).
 
@@ -141,17 +205,16 @@ class Scalar:
             d_output = 1.0
         backpropagate(self, d_output)
 
-    raise NotImplementedError("Need to include this file from past assignment.")
-
 
 def derivative_check(f: Any, *scalars: Scalar) -> None:
-    """Checks that autodiff works on a python function.
-    Asserts False if derivative is incorrect.
+    """Checks that autodiff works on a Python function.
 
-    Parameters
-    ----------
-        f : function from n-scalars to 1-scalar.
-        *scalars  : n input scalar values.
+    Args:
+        f: A Python function whose derivatives are to be tested.
+        *scalars: Input Scalar values to check derivatives on.
+
+    Raises:
+        AssertionError: If the derivative is computed incorrectly.
 
     """
     out = f(*scalars)

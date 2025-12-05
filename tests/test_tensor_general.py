@@ -12,10 +12,11 @@ from minitorch import MathTestVariable, Tensor, TensorBackend, grad_check
 
 from .strategies import assert_close, small_floats
 from .tensor_strategies import assert_close_tensor, shaped_tensors, tensors
+from numba import config
 
 one_arg, two_arg, red_arg = MathTestVariable._comp_testing()
 
-
+config.CUDA_ENABLE_PYNVJITLINK = 1
 # The tests in this file only run the main mathematical functions.
 # The difference is that they run with different tensor ops backends.
 

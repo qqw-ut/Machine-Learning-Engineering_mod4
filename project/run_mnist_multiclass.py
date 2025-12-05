@@ -1,7 +1,6 @@
 from mnist import MNIST
-
 import minitorch
-
+from minitorch.fast_conv import conv2d
 mndata = MNIST("project/data/")
 images, labels = mndata.load_training()
 
@@ -42,7 +41,8 @@ class Conv2d(minitorch.Module):
 
     def forward(self, input):
         # TODO: Implement for Task 4.5.
-        raise NotImplementedError("Need to implement for Task 4.5")
+        return minitorch.conv2d(input,self.weights.value)+self.bias.value
+
 
 
 class Network(minitorch.Module):
@@ -68,11 +68,24 @@ class Network(minitorch.Module):
         self.out = None
 
         # TODO: Implement for Task 4.5.
-        raise NotImplementedError("Need to implement for Task 4.5")
+        self.conv1=Conv2d(1,4,3,3) # in_channels=1 because MNist is grey scale; don't use apply to call(it's module)
+        self.conv2=Conv2d(4,8,3,3)
+        self.lin1=Linear(392,64)
+        self.lin2=Linear(64,C)
+
 
     def forward(self, x):
         # TODO: Implement for Task 4.5.
-        raise NotImplementedError("Need to implement for Task 4.5")
+        self.mid=self.conv1(x).relu()# Save for visualization
+        self.out=self.conv2(self.mid).relu()
+        x=minitorch.maxpool2d(self.out,(4,4))
+        x=x.view(BATCH,392) # flatten (batch, channels, height, width) to (batch, features)
+        #-1(can only use one time) to calculate the rest number,making the total number of elements remains unchanged.
+        x=self.lin1(x)
+        x=x.relu()
+        x=minitorch.dropout(x,0.25,ignore=not self.training)
+        x=self.lin2(x)
+        return minitorch.logsoftmax(x,dim=1) # after linear get (batch, num_classes),dim=1 is num_class
 
 
 def make_mnist(start, stop):
@@ -163,10 +176,11 @@ class ImageTrain:
                                     m = out[i, j]
                             if y[i, ind] == 1.0:
                                 correct += 1
-                    log_fn(epoch, total_loss, correct, BATCH, losses, model)
+                    #log_fn(epoch, total_loss, correct, BATCH, losses, model)
 
                     total_loss = 0.0
                     model.train()
+            log_fn(epoch, total_loss, correct, BATCH, losses, model)
 
 
 if __name__ == "__main__":

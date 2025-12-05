@@ -2,16 +2,20 @@
 Be sure you have minitorch installed in you Virtual Env.
 >>> pip install -Ue .
 """
-
 import random
 
 import minitorch
 
 
 class Network(minitorch.Module):
-    def __init__(self, hidden_layers):
+    def __init__(self, hidden_layers:int):
+        #hidden_layers is the hidden layer size=the number of elements in each hidden layer
         super().__init__()
-        raise NotImplementedError("Need to include this file from past assignment.")
+        # TODO: Implement for Task 1.5.
+        self.layer1=Linear(2,hidden_layers)
+        self.layer2=Linear(hidden_layers,hidden_layers)
+        self.layer3=Linear(hidden_layers,1)
+
 
     def forward(self, x):
         middle = [h.relu() for h in self.layer1.forward(x)]
@@ -20,8 +24,11 @@ class Network(minitorch.Module):
 
 
 class Linear(minitorch.Module):
-    def __init__(self, in_size, out_size):
+    def __init__(self, in_size:int, out_size:int):
+        #in_size=x, out_size=x=hidden_layers(size)
         super().__init__()
+        self.in_size = in_size
+        self.out_size = out_size
         self.weights = []
         self.bias = []
         for i in range(in_size):
@@ -40,7 +47,15 @@ class Linear(minitorch.Module):
             )
 
     def forward(self, inputs):
-        raise NotImplementedError("Need to include this file from past assignment.")
+        # inputs is x
+        # TODO: Implement for Task 1.5.
+        output=[]
+        for j in range(self.out_size):
+            h=self.bias[j].value
+            for i in range(len(inputs)):
+                h=self.weights[i][j].value*inputs[i]+h
+            output.append(h)
+        return output
 
 
 def default_log_fn(epoch, total_loss, correct, losses):
@@ -100,7 +115,7 @@ class ScalarTrain:
 
 if __name__ == "__main__":
     PTS = 50
-    HIDDEN = 2
+    HIDDEN = 10
     RATE = 0.5
-    data = minitorch.datasets["Simple"](PTS)
+    data = minitorch.datasets["Xor"](PTS)
     ScalarTrain(HIDDEN).train(data, RATE)

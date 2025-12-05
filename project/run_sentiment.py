@@ -35,7 +35,10 @@ class Conv1d(minitorch.Module):
 
     def forward(self, input):
         # TODO: Implement for Task 4.5.
-        raise NotImplementedError("Need to implement for Task 4.5")
+        return minitorch.conv1d(input,self.weights.value)+self.bias.value
+        # self.weights is parameter,like Parameter {value: Tensor,  grad: Tensor}, we only need the value: Tensor. 
+    
+
 
 
 class CNNSentimentKim(minitorch.Module):
@@ -44,8 +47,8 @@ class CNNSentimentKim(minitorch.Module):
 
     This model should implement the following procedure:
 
-    1. Apply a 1d convolution with input_channels=embedding_dim
-        feature_map_size=100 output channels and [3, 4, 5]-sized kernels
+    1. Apply a 1d convolution with input_channels=embedding_size/dim
+        feature_map_size=100 (output channels) and [3, 4, 5]-sized kernels
         followed by a non-linear activation function (the paper uses tanh, we apply a ReLu)
     2. Apply max-over-time across each feature map
     3. Apply a Linear to size C (number of classes) followed by a ReLU and Dropout with rate 25%
@@ -62,14 +65,47 @@ class CNNSentimentKim(minitorch.Module):
         super().__init__()
         self.feature_map_size = feature_map_size
         # TODO: Implement for Task 4.5.
-        raise NotImplementedError("Need to implement for Task 4.5")
+
+        # Create convolution layers for each filter size (3, 4, 5)
+        self.conv1 = Conv1d(embedding_size, self.feature_map_size, filter_sizes[0])
+        self.conv2 = Conv1d(embedding_size, self.feature_map_size, filter_sizes[1])
+        self.conv3 = Conv1d(embedding_size, self.feature_map_size, filter_sizes[2])
+        self.linear = Linear(feature_map_size, 1)
+        self.dropout = dropout
+
 
     def forward(self, embeddings):
         """
         embeddings tensor: [batch x sentence length x embedding dim]
         """
         # TODO: Implement for Task 4.5.
-        raise NotImplementedError("Need to implement for Task 4.5")
+        #batch:how many sentences; sentence length: how many words ; words dimention
+        x=embeddings.permute(0,2,1)
+
+        out1=self.conv1(x).relu()
+        out2=self.conv2(x).relu()
+        out3=self.conv3(x).relu() 
+        #input:[batch x embedding dim x sentence length] 
+        #output:[batch x feature_map_size x sentence length]
+        
+        #max-over-time across each feature map: take the max value of each sentence length 
+        max1=minitorch.max(out1,dim=2)
+        max2=minitorch.max(out2,dim=2)
+        max3=minitorch.max(out3,dim=2)
+        #output:[batch, feature_map_size]
+
+        # Concatenate 3 feature maps
+        conbined=max1+max2+max3
+        #output:[batch, feature_map_size] not 3*feature_map_size
+        #make sure conbined is shape [batch, feature_map_size]
+        conbined=conbined.view(embeddings.shape[0],self.feature_map_size)
+
+        outlin1=self.linear(conbined)
+        out=minitorch.dropout(outlin1,self.dropout,not self.training)
+
+        return out.sigmoid().view(embeddings.shape[0])
+
+
 
 
 # Evaluation helper methods

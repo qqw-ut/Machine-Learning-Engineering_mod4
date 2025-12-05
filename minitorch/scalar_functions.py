@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from abc import abstractmethod
 
 import minitorch
 
@@ -13,11 +14,18 @@ if TYPE_CHECKING:
     from .scalar import Scalar, ScalarLike
 
 
-def wrap_tuple(x: float | Tuple[float, ...]) -> Tuple[float, ...]:
+def wrap_tuple(x):  # type: ignore
     """Turn a possible value into a tuple"""
     if isinstance(x, tuple):
         return x
     return (x,)
+
+
+def unwrap_tuple(x):  # type: ignore
+    """Turn a singleton tuple into a value"""
+    if len(x) == 1:
+        return x[0]
+    return x
 
 
 class ScalarFunction:
@@ -36,8 +44,11 @@ class ScalarFunction:
     def _forward(cls, ctx: Context, *inps: float) -> float:
         return cls.forward(ctx, *inps)  # type: ignore
 
+    # apply → _forward → forward：_forward(coding structure) call subclass forward(different operators)
+
     @classmethod
-    def apply(cls, *vals: ScalarLike) -> Scalar:
+    def apply(cls, *vals: "ScalarLike") -> Scalar:
+        """Apply this scalar function to the given values."""
         raw_vals = []
         scalars = []
         for v in vals:
@@ -59,6 +70,48 @@ class ScalarFunction:
         back = minitorch.scalar.ScalarHistory(cls, ctx, scalars)
         return minitorch.scalar.Scalar(c, back)
 
+    @staticmethod
+    @abstractmethod
+    def forward(ctx: Context, *args: float) -> float:
+        """Computes the forward pass of the function.
+
+        Args:
+        ----
+            ctx (Context): Context object to save information for backward computation.
+            *args (float): Input values.
+
+        Returns:
+        -------
+            float: The result of the forward computation.
+
+        Raises:
+        ------
+            NotImplementedError: If not implemented in subclass.
+
+        """
+        raise NotImplementedError("Forward method not implemented.")
+
+    @staticmethod
+    @abstractmethod
+    def backward(ctx: Context, d_output: float) -> Tuple[float, ...]:
+        """Computes the backward pass (derivative) of the function.
+
+        Args:
+        ----
+            ctx (Context): Context object containing saved values from forward pass.
+            d_output (float): Derivative of the output with respect to some scalar.
+
+        Returns:
+        -------
+            Tuple[float, ...]: The gradients with respect to each input.
+
+        Raises:
+        ------
+            NotImplementedError: If not implemented in subclass.
+
+        """
+        raise NotImplementedError("Backward method not implemented.")
+
 
 # Examples
 class Add(ScalarFunction):
@@ -66,10 +119,12 @@ class Add(ScalarFunction):
 
     @staticmethod
     def forward(ctx: Context, a: float, b: float) -> float:
+        """Forward pass for addition."""
         return a + b
 
     @staticmethod
     def backward(ctx: Context, d_output: float) -> Tuple[float, ...]:
+        """Backward pass for addition (∂L/∂a, ∂L/∂b)."""
         return d_output, d_output
 
 
@@ -78,15 +133,160 @@ class Log(ScalarFunction):
 
     @staticmethod
     def forward(ctx: Context, a: float) -> float:
+        """Forward pass for logarithm."""
         ctx.save_for_backward(a)
         return operators.log(a)
 
     @staticmethod
     def backward(ctx: Context, d_output: float) -> float:
-        (a,) = ctx.saved_values
+        """Backward pass for logarithm."""
+        (a,) = (
+            ctx.saved_values
+        )  # return forward value and (a,) means return tuple which has only one value for a
         return operators.log_back(a, d_output)
 
 
-# To implement.
+### To implement for Task 1.2 and 1.4 ###
+# Look at the above classes for examples on how to implement the forward and backward functions
+# Use the operators.py file from Module 0
 
 
+class Mul(ScalarFunction):
+    """Multiplication function"""
+
+    @staticmethod
+    def forward(ctx: Context, a: float, b: float) -> float:
+        """Forward pass for multiplication."""
+        # TODO: Implement for Task 1.2.
+        ctx.save_for_backward(a, b)
+        c = a * b
+        return c
+
+    @staticmethod
+    def backward(ctx: Context, d_output: float) -> Tuple[float, float]:
+        """Backward pass for multiplication (∂L/∂a, ∂L/∂b)."""
+        # TODO: Implement for Task 1.4.
+        (a, b) = ctx.saved_values
+        return d_output * b, d_output * a
+
+
+class Inv(ScalarFunction):
+    """Inverse function"""
+
+    @staticmethod
+    def forward(ctx: Context, a: float) -> float:
+        """Forward pass for the Reciprocal (1/x)."""
+        # TODO: Implement for Task 1.2.
+        ctx.save_for_backward(a)
+        return operators.inv(a)
+
+    @staticmethod
+    def backward(ctx: Context, d_output: float) -> float:
+        """Backward pass for the Reciprocal."""
+        # TODO: Implement for Task 1.4.
+        (a,) = ctx.saved_values
+        return operators.inv_back(a, d_output)
+
+
+class Neg(ScalarFunction):
+    """Negation function"""
+
+    @staticmethod
+    def forward(ctx: Context, a: float) -> float:
+        """Forward pass for negation (-a)."""
+        # TODO: Implement for Task 1.2.
+        return float(-a)
+
+    @staticmethod
+    def backward(ctx: Context, d_output: float) -> float:
+        """Backward pass for negation."""
+        # TODO: Implement for Task 1.4.
+        return -d_output
+
+
+class Sigmoid(ScalarFunction):
+    """Sigmoid function"""
+
+    @staticmethod
+    def forward(ctx: Context, a: float) -> float:
+        """Forward pass for the Sigmoid activation."""
+        # TODO: Implement for Task 1.2.
+        out = operators.sigmoid(a)
+        ctx.save_for_backward(out)
+        return out
+
+    @staticmethod
+    def backward(ctx: Context, d_output: float) -> float:
+        """Backward pass for the Sigmoid activation."""
+        # TODO: Implement for Task 1.4.
+        sigma: float = ctx.saved_values[0]
+        return sigma * (1.0 - sigma) * d_output
+
+
+class ReLU(ScalarFunction):
+    """ReLU function"""
+
+    @staticmethod
+    def forward(ctx: Context, a: float) -> float:
+        """Forward pass for the ReLU activation."""
+        # TODO: Implement for Task 1.2.
+        ctx.save_for_backward(a)
+        return operators.relu(a)
+
+    @staticmethod
+    def backward(ctx: Context, d_output: float) -> float:
+        """Backward pass for the ReLU activation."""
+        # TODO: Implement for Task 1.4.
+        (a,) = ctx.saved_values
+        return operators.relu_back(a, d_output)
+
+
+class Exp(ScalarFunction):
+    """Exp function"""
+
+    @staticmethod
+    def forward(ctx: Context, a: float) -> float:
+        """Forward pass for exponential."""
+        # TODO: Implement for Task 1.2.
+        out = operators.exp(a)
+        ctx.save_for_backward(out)
+        return out
+
+    @staticmethod
+    def backward(ctx: Context, d_output: float) -> float:
+        """Backward pass for exponential."""
+        # TODO: Implement for Task 1.4.
+        out = ctx.saved_values[0]
+        return out * d_output
+
+
+class LT(ScalarFunction):
+    """Less-than function $f(x) =$ 1.0 if x is less than y else 0.0"""
+
+    @staticmethod
+    def forward(ctx: Context, a: float, b: float) -> float:
+        """Forward pass for less-than comparison."""
+        # TODO: Implement for Task 1.2.
+        return 1.0 if a < b else 0.0
+
+    @staticmethod
+    def backward(ctx: Context, d_output: float) -> Tuple[float, float]:
+        """Backward pass for less-than (no gradient)."""
+        # TODO: Implement for Task 1.4.
+        return 0.0, 0.0
+
+
+class EQ(ScalarFunction):
+    """Equal function $f(x) =$ 1.0 if x is equal to y else 0.0"""
+
+    @staticmethod
+    def forward(ctx: Context, a: float, b: float) -> float:
+        """Forward pass for equality comparison."""
+        # TODO: Implement for Task 1.2.
+        return 1.0 if a == b else 0.0
+
+    @staticmethod
+    def backward(ctx: Context, d_output: float) -> Tuple[float, float]:
+        """Backward pass for equality (no gradient)."""
+        # TODO: Implement for Task 1.4.
+        return 0.0, 0.0

@@ -31,13 +31,19 @@ class Module:
 
     def train(self) -> None:
         """Set the mode of this module and all descendent modules to `train`."""
-        raise NotImplementedError("Need to include this file from past assignment.")
+        # TODO: Implement for Task 0.4.
+        self.training = True
+        for m in self._modules.values():
+            m.train()
 
     def eval(self) -> None:
         """Set the mode of this module and all descendent modules to `eval`."""
-        raise NotImplementedError("Need to include this file from past assignment.")
+        # TODO: Implement for Task 0.4.
+        self.training = False
+        for m in self._modules.values():
+            m.eval()
 
-    def named_parameters(self) -> Sequence[Tuple[str, Parameter]]:
+    def named_parameters(self, prefix: str = "") -> Sequence[Tuple[str, Parameter]]:
         """Collect all the parameters of this module and its descendents.
 
         Returns
@@ -45,11 +51,26 @@ class Module:
             The name and `Parameter` of each ancestor parameter.
 
         """
-        raise NotImplementedError("Need to include this file from past assignment.")
+        # TODO: Implement for Task 0.4.
+        param = []
+        for pname, pvalue in self._parameters.items():
+            fullname = f"{prefix}{pname}" if prefix == "" else f"{prefix}.{pname}"
+            param.append((fullname, pvalue))
+        for mname, mvalue in self._modules.items():
+            # mvalue = Module2()/Module3(）
+            child_prefix = f"{prefix}{mname}" if prefix == "" else f"{prefix}.{mname}"
+            param.extend(mvalue.named_parameters(child_prefix))
+        return param
 
     def parameters(self) -> Sequence[Parameter]:
         """Enumerate over all the parameters of this module and its descendents."""
-        raise NotImplementedError("Need to include this file from past assignment.")
+        # TODO: Implement for Task 0.4
+        param = []
+        for pvalue in self._parameters.values():
+            param.append(pvalue)
+        for mvalue in self._modules.values():
+            param.extend(mvalue.parameters())
+        return param
 
     def add_parameter(self, k: str, v: Any) -> Parameter:
         """Manually add a parameter. Useful helper for scalar parameters.
@@ -85,6 +106,7 @@ class Module:
         return None
 
     def __call__(self, *args: Any, **kwargs: Any) -> Any:
+        """Call the forward function of the module."""
         return self.forward(*args, **kwargs)
 
     def __repr__(self) -> str:

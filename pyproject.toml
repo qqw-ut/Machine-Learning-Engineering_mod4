@@ -26,19 +26,7 @@ dev = [
 cuda = [
     "numba-cuda[cu12]>=0.4.0",
 ]
-extra = [
-    "python-mnist",
-    "streamlit==1.48.1",
-    "streamlit-ace",
-    "plotly==5.24.1",
-    "torch>=2.9.0",
-    "datasets==3.0.1",
-    "embeddings==0.0.8",
-    "networkx==3.5",
-    "pydot==1.4.1",
-    "watchdog",
-    "altair==4.2.2",
-]
+extra = []   # 清空，避免 GitHub Actions 安装巨大依赖导致爆仓
 
 [tool.pyright]
 include = ["**/minitorch"]
@@ -68,7 +56,6 @@ reportPrivateUsage = "none"
 reportMissingParameterType = "error"
 reportMissingImports = "none"
 
-
 [tool.pytest.ini_options]
 markers = [
     "task0_0",
@@ -97,6 +84,7 @@ markers = [
     "task4_3",
     "task4_4",
 ]
+
 [tool.ruff]
 exclude = [
     ".git",

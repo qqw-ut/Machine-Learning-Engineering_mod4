@@ -1,0 +1,288 @@
+Epoch 1, loss 31.5803461456093, train accuracy: 49.56%
+Validation accuracy: 48.00%
+Best Valid accuracy: 48.00%
+Epoch 2, loss 30.91515568649615, train accuracy: 56.44%
+Validation accuracy: 48.00%
+Best Valid accuracy: 48.00%
+Epoch 3, loss 31.085671566014938, train accuracy: 53.56%
+Validation accuracy: 46.00%
+Best Valid accuracy: 48.00%
+Epoch 4, loss 30.5481560347219, train accuracy: 55.33%
+Validation accuracy: 49.00%
+Best Valid accuracy: 49.00%
+Epoch 5, loss 30.1677858985466, train accuracy: 57.56%
+Validation accuracy: 64.00%
+Best Valid accuracy: 64.00%
+Epoch 6, loss 29.73305891496102, train accuracy: 60.44%
+Validation accuracy: 52.00%
+Best Valid accuracy: 64.00%
+Epoch 7, loss 29.47766484084067, train accuracy: 62.00%
+Validation accuracy: 49.00%
+Best Valid accuracy: 64.00%
+Epoch 8, loss 28.879063163563828, train accuracy: 60.89%
+Validation accuracy: 56.00%
+Best Valid accuracy: 64.00%
+Epoch 9, loss 28.221202566599608, train accuracy: 65.78%
+Validation accuracy: 55.00%
+Best Valid accuracy: 64.00%
+Epoch 10, loss 27.81812542901059, train accuracy: 66.89%
+Validation accuracy: 62.00%
+Best Valid accuracy: 64.00%
+Epoch 11, loss 26.961765858877143, train accuracy: 67.11%
+Validation accuracy: 55.00%
+Best Valid accuracy: 64.00%
+Epoch 12, loss 25.772538064663312, train accuracy: 72.44%
+Validation accuracy: 70.00%
+Best Valid accuracy: 70.00%
+Epoch 13, loss 25.20368657673475, train accuracy: 74.44%
+Validation accuracy: 65.00%
+Best Valid accuracy: 70.00%
+Epoch 14, loss 24.52341087044327, train accuracy: 73.11%
+Validation accuracy: 68.00%
+Best Valid accuracy: 70.00%
+Epoch 15, loss 23.473356159455765, train accuracy: 74.89%
+Validation accuracy: 71.00%
+Best Valid accuracy: 71.00%
+Epoch 16, loss 22.42827721478768, train accuracy: 76.67%
+Validation accuracy: 71.00%
+Best Valid accuracy: 71.00%
+Epoch 17, loss 21.485876526319334, train accuracy: 80.00%
+Validation accuracy: 71.00%
+Best Valid accuracy: 71.00%
+Epoch 18, loss 21.431828901832468, train accuracy: 78.44%
+Validation accuracy: 71.00%
+Best Valid accuracy: 71.00%
+Epoch 19, loss 20.139920007129067, train accuracy: 81.33%
+Validation accuracy: 70.00%
+Best Valid accuracy: 71.00%
+Epoch 20, loss 19.183933208783436, train accuracy: 83.11%
+Validation accuracy: 71.00%
+Best Valid accuracy: 71.00%
+Epoch 21, loss 19.19789298676141, train accuracy: 80.89%
+Validation accuracy: 72.00%
+Best Valid accuracy: 72.00%
+Epoch 22, loss 17.860034572088352, train accuracy: 82.00%
+Validation accuracy: 70.00%
+Best Valid accuracy: 72.00%
+Epoch 23, loss 17.8941979159204, train accuracy: 80.44%
+Validation accuracy: 72.00%
+Best Valid accuracy: 72.00%
+Epoch 24, loss 17.169347308481864, train accuracy: 86.44%
+Validation accuracy: 71.00%
+Best Valid accuracy: 72.00%
+Epoch 25, loss 17.261490841028245, train accuracy: 83.33%
+Validation accuracy: 71.00%
+Best Valid accuracy: 72.00%
+Epoch 26, loss 15.968532781221766, train accuracy: 84.00%
+Validation accuracy: 72.00%
+Best Valid accuracy: 72.00%
+Epoch 27, loss 15.089269828314654, train accuracy: 85.78%
+Validation accuracy: 71.00%
+Best Valid accuracy: 72.00%
+Epoch 28, loss 14.471726600008845, train accuracy: 86.44%
+Validation accuracy: 73.00%
+Best Valid accuracy: 73.00%
+Epoch 29, loss 15.228838170687283, train accuracy: 85.11%
+Validation accuracy: 73.00%
+Best Valid accuracy: 73.00%
+Epoch 30, loss 13.642420302126162, train accuracy: 87.11%
+Validation accuracy: 71.00%
+Best Valid accuracy: 73.00%
+Epoch 31, loss 13.216594409376722, train accuracy: 87.11%
+Validation accuracy: 75.00%
+Best Valid accuracy: 75.00%
+Epoch 32, loss 13.28049912736906, train accuracy: 86.44%
+Validation accuracy: 73.00%
+Best Valid accuracy: 75.00%
+Epoch 33, loss 13.479286377950348, train accuracy: 88.00%
+Validation accuracy: 73.00%
+Best Valid accuracy: 75.00%
+Epoch 34, loss 13.012074155091405, train accuracy: 88.22%
+Validation accuracy: 73.00%
+Best Valid accuracy: 75.00%
+Epoch 35, loss 12.598166763843066, train accuracy: 85.11%
+Validation accuracy: 73.00%
+Best Valid accuracy: 75.00%
+Epoch 36, loss 12.680979916174653, train accuracy: 85.33%
+Validation accuracy: 73.00%
+Best Valid accuracy: 75.00%
+Epoch 37, loss 12.352833710552504, train accuracy: 86.22%
+Validation accuracy: 72.00%
+Best Valid accuracy: 75.00%
+Epoch 38, loss 11.653304886014684, train accuracy: 87.78%
+Validation accuracy: 72.00%
+Best Valid accuracy: 75.00%
+Epoch 39, loss 11.999892518919257, train accuracy: 85.78%
+Validation accuracy: 74.00%
+Best Valid accuracy: 75.00%
+Epoch 40, loss 11.074021711591328, train accuracy: 86.00%
+Validation accuracy: 73.00%
+Best Valid accuracy: 75.00%
+Epoch 41, loss 12.005950982946397, train accuracy: 84.44%
+Validation accuracy: 72.00%
+Best Valid accuracy: 75.00%
+Epoch 42, loss 10.80747295626785, train accuracy: 87.33%
+Validation accuracy: 73.00%
+Best Valid accuracy: 75.00%
+Epoch 43, loss 11.567375045943848, train accuracy: 87.11%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 44, loss 11.040993413346591, train accuracy: 86.22%
+Validation accuracy: 73.00%
+Best Valid accuracy: 75.00%
+Epoch 45, loss 12.187284389884569, train accuracy: 83.56%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 46, loss 9.929712664044695, train accuracy: 86.67%
+Validation accuracy: 73.00%
+Best Valid accuracy: 75.00%
+Epoch 47, loss 10.561777168237597, train accuracy: 86.67%
+Validation accuracy: 74.00%
+Best Valid accuracy: 75.00%
+Epoch 48, loss 10.021483161675965, train accuracy: 88.44%
+Validation accuracy: 73.00%
+Best Valid accuracy: 75.00%
+Epoch 49, loss 10.751412977490961, train accuracy: 88.67%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 50, loss 10.327773124716849, train accuracy: 85.78%
+Validation accuracy: 72.00%
+Best Valid accuracy: 75.00%
+Epoch 51, loss 10.09527685603966, train accuracy: 86.89%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 52, loss 9.14097527318006, train accuracy: 88.89%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 53, loss 9.775182405938914, train accuracy: 87.56%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 54, loss 10.278197510710228, train accuracy: 85.56%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 55, loss 9.796743401385598, train accuracy: 89.33%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 56, loss 9.941536079525003, train accuracy: 87.56%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 57, loss 8.914610658087128, train accuracy: 88.22%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 58, loss 8.667312151884998, train accuracy: 88.00%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 59, loss 9.501914721544452, train accuracy: 86.67%
+Validation accuracy: 72.00%
+Best Valid accuracy: 75.00%
+Epoch 60, loss 9.824010286331763, train accuracy: 87.56%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 61, loss 9.66889004925585, train accuracy: 85.33%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 62, loss 10.033013620758753, train accuracy: 87.56%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 63, loss 9.340398520464012, train accuracy: 86.67%
+Validation accuracy: 70.00%
+Best Valid accuracy: 75.00%
+Epoch 64, loss 9.682607957542258, train accuracy: 86.44%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 65, loss 11.01803855784352, train accuracy: 83.11%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 66, loss 8.841869491346657, train accuracy: 88.00%
+Validation accuracy: 68.00%
+Best Valid accuracy: 75.00%
+Epoch 67, loss 8.582821944683287, train accuracy: 89.56%
+Validation accuracy: 65.00%
+Best Valid accuracy: 75.00%
+Epoch 68, loss 9.498994852218923, train accuracy: 85.33%
+Validation accuracy: 70.00%
+Best Valid accuracy: 75.00%
+Epoch 69, loss 9.537233555984399, train accuracy: 85.56%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 70, loss 8.000140103330533, train accuracy: 87.33%
+Validation accuracy: 69.00%
+Best Valid accuracy: 75.00%
+Epoch 71, loss 8.539540150325756, train accuracy: 87.78%
+Validation accuracy: 69.00%
+Best Valid accuracy: 75.00%
+Epoch 72, loss 9.40239390616307, train accuracy: 87.78%
+Validation accuracy: 65.00%
+Best Valid accuracy: 75.00%
+Epoch 73, loss 8.747636966496845, train accuracy: 86.67%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 74, loss 10.403443736720012, train accuracy: 84.44%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 75, loss 8.925511012835779, train accuracy: 86.89%
+Validation accuracy: 66.00%
+Best Valid accuracy: 75.00%
+Epoch 76, loss 9.191197701817751, train accuracy: 87.33%
+Validation accuracy: 69.00%
+Best Valid accuracy: 75.00%
+Epoch 77, loss 8.972763622976366, train accuracy: 87.33%
+Validation accuracy: 68.00%
+Best Valid accuracy: 75.00%
+Epoch 78, loss 8.721046635319993, train accuracy: 87.33%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 79, loss 8.139689012707029, train accuracy: 88.67%
+Validation accuracy: 72.00%
+Best Valid accuracy: 75.00%
+Epoch 80, loss 9.602483052018975, train accuracy: 85.78%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 81, loss 8.718041293998093, train accuracy: 86.89%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 82, loss 9.988095394492062, train accuracy: 85.78%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 83, loss 10.063855995731842, train accuracy: 85.56%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 84, loss 8.086871741070912, train accuracy: 87.78%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 85, loss 8.618008342729544, train accuracy: 88.00%
+Validation accuracy: 69.00%
+Best Valid accuracy: 75.00%
+Epoch 86, loss 8.925276539776535, train accuracy: 87.78%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 87, loss 7.97114638870384, train accuracy: 88.44%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 88, loss 8.224282502073855, train accuracy: 87.56%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 89, loss 8.028007462100577, train accuracy: 87.56%
+Validation accuracy: 66.00%
+Best Valid accuracy: 75.00%
+Epoch 90, loss 8.115149599208738, train accuracy: 88.89%
+Validation accuracy: 67.00%
+Best Valid accuracy: 75.00%
+Epoch 91, loss 8.644765823191412, train accuracy: 84.22%
+Validation accuracy: 69.00%
+Best Valid accuracy: 75.00%
+Epoch 92, loss 9.039397345414512, train accuracy: 86.22%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 93, loss 8.533643264608385, train accuracy: 85.11%
+Validation accuracy: 71.00%
+Best Valid accuracy: 75.00%
+Epoch 94, loss 8.748963279583519, train accuracy: 85.78%
+Validation accuracy: 69.00%
+Best Valid accuracy: 75.00%
+Epoch 95, loss 7.947514892610131, train accuracy: 86.44%
+Validation accuracy: 74.00%
+Best Valid accuracy: 75.00%
+Epoch 96, loss 8.165541219444101, train accuracy: 87.56%
+Validation accuracy: 70.00%
+Best Valid accuracy: 75.00%

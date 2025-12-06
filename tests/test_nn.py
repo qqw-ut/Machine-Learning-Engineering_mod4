@@ -9,7 +9,7 @@ from .tensor_strategies import tensors
 
 
 @pytest.mark.task4_3
-@given(tensors(shape=(1, 1, 4, 4)))
+@given(tensors(shape=(1, 1, 4, 4)))  # type: ignore
 def test_avg(t: Tensor) -> None:
     out = minitorch.avgpool2d(t, (2, 2))
     assert_close(
@@ -29,7 +29,7 @@ def test_avg(t: Tensor) -> None:
 
 
 @pytest.mark.task4_4
-@given(tensors(shape=(2, 3, 4)))
+@given(tensors(shape=(2, 3, 4)))  # type: ignore
 def test_max(t: Tensor) -> None:
     # TODO: Implement for Task 4.4.
     out = minitorch.max(t, 0)
@@ -51,7 +51,7 @@ def test_max(t: Tensor) -> None:
 
 
 @pytest.mark.task4_4
-@given(tensors(shape=(1, 1, 4, 4)))
+@given(tensors(shape=(1, 1, 4, 4)))  # type: ignore
 def test_max_pool(t: Tensor) -> None:
     out = minitorch.maxpool2d(t, (2, 2))
     print(out)
@@ -72,7 +72,7 @@ def test_max_pool(t: Tensor) -> None:
 
 
 @pytest.mark.task4_4
-@given(tensors())
+@given(tensors())  # type: ignore
 def test_drop(t: Tensor) -> None:
     q = minitorch.dropout(t, 0.0)
     idx = q._tensor.sample()
@@ -85,7 +85,7 @@ def test_drop(t: Tensor) -> None:
 
 
 @pytest.mark.task4_4
-@given(tensors(shape=(1, 1, 4, 4)))
+@given(tensors(shape=(1, 1, 4, 4)))  # type: ignore
 def test_softmax(t: Tensor) -> None:
     q = minitorch.softmax(t, 3)
     x = q.sum(dim=3)
@@ -99,7 +99,7 @@ def test_softmax(t: Tensor) -> None:
 
 
 @pytest.mark.task4_4
-@given(tensors(shape=(1, 1, 4, 4)))
+@given(tensors(shape=(1, 1, 4, 4)))  # type: ignore
 def test_log_softmax(t: Tensor) -> None:
     q = minitorch.softmax(t, 3)
     q2 = minitorch.logsoftmax(t, 3).exp()

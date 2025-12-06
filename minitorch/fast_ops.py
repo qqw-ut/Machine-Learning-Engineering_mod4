@@ -1,6 +1,12 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING, TypeVar, Any
-Index = int   # pyright fix
+
+from typing import TypeAlias
+import numpy as np
+
+Index: TypeAlias = np.ndarray
+OutIndex: TypeAlias = np.ndarray
+
 import numpy as np
 from numba import prange
 from numba import njit as _njit

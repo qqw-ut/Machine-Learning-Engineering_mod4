@@ -11,6 +11,7 @@ from typing_extensions import TypeAlias
 
 from .operators import prod
 
+
 MAX_DIMS = 32
 
 
@@ -190,8 +191,8 @@ class TensorData:
         assert len(self._storage) == self.size
 
     def to_cuda_(self) -> None:  # pragma: no cover
-        if not numba.cuda.is_cuda_array(self._storage):
-            self._storage = numba.cuda.to_device(self._storage)
+        if not numba.cuda.is_cuda_array(self._storage): # type: ignore[attr-defined]
+            self._storage = numba.cuda.to_device(self._storage) # type: ignore[attr-defined]
 
     def is_contiguous(self) -> bool:
         """
@@ -218,13 +219,13 @@ class TensorData:
             aindex = array(index)
 
         # Check for errors
-        if aindex.shape[0] != len(self.shape):
-            raise IndexingError(f"Index {aindex} must be size of {self.shape}.")
-        for i, ind in enumerate(aindex):
+        if aindex.shape[0] != len(self.shape):# type: ignore
+            raise IndexingError(f"Index {aindex} must be size of {self.shape}.")# type: ignore
+        for i, ind in enumerate(aindex):# type: ignore
             if ind >= self.shape[i]:
-                raise IndexingError(f"Index {aindex} out of range {self.shape}.")
+                raise IndexingError(f"Index {aindex} out of range {self.shape}.")# type: ignore
             if ind < 0:
-                raise IndexingError(f"Negative indexing for {aindex} not supported.")
+                raise IndexingError(f"Negative indexing for {aindex} not supported.") # type: ignore
 
         # Call fast indexing.
         return index_to_position(array(index), self._strides)

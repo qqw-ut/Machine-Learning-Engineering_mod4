@@ -1,7 +1,6 @@
 from __future__ import annotations
-
 from typing import TYPE_CHECKING, TypeVar, Any
-
+Index = int   # pyright fix
 import numpy as np
 from numba import prange
 from numba import njit as _njit
